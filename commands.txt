@@ -1,1 +1,7 @@
 ## az ad sp create-for-rbac --name "tf-role-demo" --role "Contributor" --scopes "/subscriptions/<subscription id>"
+
+save the following in jenkins credentials. the same are used in Jenkins file env variables
+AZURE_CLIENT_ID="<>"
+ AZURE_CLIENT_SECRET="<>"
+ AZURE_SUBSCRIPTION_ID="<>"
+ AZURE_TENANT_ID="<>"
