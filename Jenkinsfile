@@ -6,16 +6,17 @@ pipeline {                        // start of the Jenkins pipeline
         choice(name: 'action', choices: ['apply', 'destroy'], description: 'Select the action to perform')   // dropdown, apply by default
     }
 
-    environment {                 // values available to all stages
-        AWS_ACCESS_KEY_ID     = credentials('aws-access-key-id')       // AWS key ID from Jenkins' secret store
-        AWS_SECRET_ACCESS_KEY = credentials('aws-secret-access-key')   // AWS secret key from the same store
-        AWS_DEFAULT_REGION    = 'ap-south-1'                           // Mumbai region
+ environment {
+        ARM_CLIENT_ID       = credentials('AZURE_CLIENT_ID')
+        ARM_CLIENT_SECRET   = credentials('AZURE_CLIENT_SECRET')
+        ARM_SUBSCRIPTION_ID = credentials('AZURE_SUBSCRIPTION_ID')
+        ARM_TENANT_ID       = credentials('AZURE_TENANT_ID')
     }
-
+    
     stages {                      // the list of major steps, run in order
         stage('Checkout') {       // step 1: get the code
             steps {               // commands for this stage
-                git branch: 'main', url: 'https://github.com/CodeSagarOfficial/jenkins-scripts.git'   // download the main branch
+                git branch: 'main', url: 'https://github.com/Madhu457/my-jenkins-Terraform.git'   // download the main branch
             }
         }
         stage('Terraform init') { // step 2: prepare Terraform
