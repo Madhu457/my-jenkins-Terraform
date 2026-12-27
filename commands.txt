@@ -1,0 +1,1 @@
+## az ad sp create-for-rbac --name "tf-role-demo" --role "Contributor" --scopes "/subscriptions/<subscription id>"
